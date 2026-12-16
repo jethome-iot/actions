@@ -11,8 +11,8 @@ API base address is `{url}/{vendor}/{product}/api/v1`, authorized with the
 
 The product must already exist and must be created with
 `version_order: natural`. Our versions are not semver — neither `v1.16` (two
-components and a leading `v`) nor `jxdio-expander-0.1` — and a product left on
-the default semver ordering rejects the very first call:
+components and a leading `v`) nor `0.1` (two components) — and a product left
+on the default semver ordering rejects the very first call:
 
 ```
 POST /releases → 400  version "v1.16" is not semver 2.0.0
@@ -20,10 +20,11 @@ POST /releases → 400  version "v1.16" is not semver 2.0.0
 
 This is a server-side product setting, nothing the action can do.
 
-Existing products: `jethome/tst-firmware-esp`, `jethome/tst-firmware-mcu`,
-`jethome/cp210x-tools` — all three are set to `natural` and keep the last 10
-releases on the `release` channel. Retention is a server policy; the action
-knows nothing about it.
+Existing products: `jethome/tst-firmware-esp`, `jethome/cp210x-tools`,
+`jethome/jxdio-expander` — all three are set to `natural` and keep the last 10
+releases on the `release` channel. Retention is a server policy, counted per
+product; the action knows nothing about it. Each MCU project gets a product of
+its own, so its releases do not compete for the retention of another.
 
 ## Inputs
 
